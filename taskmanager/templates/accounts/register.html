@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Task Manager{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Create Account</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input 
+                type="text" 
+                id="username" 
+                name="username" 
+                required 
+                placeholder="Choose a username"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                required 
+                placeholder="Enter your email"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                required 
+                placeholder="Enter a password (min 8 characters)"
+                minlength="8"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password_confirm">Confirm Password</label>
+            <input 
+                type="password" 
+                id="password_confirm" 
+                name="password_confirm" 
+                required 
+                placeholder="Confirm your password"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="mobile">Mobile (Optional)</label>
+            <input 
+                type="tel" 
+                id="mobile" 
+                name="mobile" 
+                placeholder="Enter your phone number"
+            >
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="links">
+        Already have an account? <a href="{% url 'login' %}">Login here</a>
+    </div>
+</div>
+{% endblock %}
